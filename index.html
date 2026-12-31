@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchard — block planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="word">Orchard</span>
+  </div>
+  <p class="tag" data-en="Plan a block, see the crop it can carry." data-ar="خطط القطعة، وشوف المحصول اللي تقدر تشيله.">Plan a block, see the crop it can carry.</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en" class="on">EN</button>
+    <button data-lang="ar">ع</button>
+  </div>
+</header>
+
+<main>
+  <section class="plan-card">
+    <div class="plan-head">
+      <h1 data-en="The block" data-ar="القطعة">The block</h1>
+      <p class="hint" data-en="Drag the two handles: the left one sets row spacing, the top one sets tree spacing." data-ar="اسحب المقبضين: اللي على الشمال بيحدد مسافة الصفوف، واللي فوق بيحدد مسافة الشجر.">Drag the two handles: the left one sets row spacing, the top one sets tree spacing.</p>
+    </div>
+    <div class="plan-wrap">
+      <svg id="plan" viewBox="0 0 640 440" role="img" aria-label="Block plan">
+        <rect class="ground" x="70" y="46" width="530" height="360" rx="6"></rect>
+        <g id="trees"></g>
+        <g id="rowHandle" class="handle" tabindex="0">
+          <rect x="24" y="46" width="34" height="360" rx="8" class="rail"></rect>
+          <line x1="41" y1="60" x2="41" y2="392" class="rail-line"></line>
+          <circle cx="41" cy="120" r="11" class="grip"></circle>
+        </g>
+        <g id="treeHandle" class="handle" tabindex="0">
+          <rect x="70" y="10" width="530" height="26" rx="8" class="rail"></rect>
+          <circle cx="160" cy="23" r="11" class="grip"></circle>
+        </g>
+        <text id="rowLabel" class="ruler" x="41" y="418">6.0 m</text>
+        <text id="treeLabel" class="ruler" x="160" y="436">4.0 m</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="figures">
+    <div class="fig-lead">
+      <span class="kicker" data-en="Trees" data-ar="الشجر">Trees</span>
+      <strong id="f-trees">—</strong>
+      <span class="sub" id="f-grid">—</span>
+    </div>
+    <dl class="fig-list">
+      <div><dt data-en="Trees per hectare" data-ar="شجرة للهكتار">Trees per hectare</dt><dd id="f-tph">—</dd></div>
+      <div><dt data-en="Canopy cover" data-ar="تغطية الظلة">Canopy cover</dt><dd id="f-canopy">—</dd></div>
+      <div><dt data-en="Yield band" data-ar="نطاق المحصول">Yield band</dt><dd id="f-yield">—</dd></div>
+      <div><dt data-en="Harvest window" data-ar="ميعاد الحصاد">Harvest window</dt><dd id="f-harvest">—</dd></div>
+    </dl>
+    <div class="season">
+      <div class="season-head">
+        <span data-en="Season heat" data-ar="حرارة الموسم">Season heat</span>
+        <span id="f-gdd" class="mono">—</span>
+      </div>
+      <svg id="curve" viewBox="0 0 300 64" aria-hidden="true"><path id="curvePath" d=""></path><line id="targetLine" x1="0" y1="32" x2="300" y2="32"></line><circle id="marker" cx="0" cy="32" r="4"></circle></svg>
+      <p class="fine" data-en="Accumulated growing degree days above 10 °C, from the bundled example season. The marker is the day the block reaches its harvest target." data-ar="مجموع وحدات الحرارة فوق ١٠ °م من الموسم المرفق كمثال. العلامة هي اليوم اللي يوصل فيه الحصاد لهدفه.">Accumulated growing degree days above 10 °C, from the bundled example season. The marker is the day the block reaches its harvest target.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-en="Yield per tree is yours to set. The defaults are example figures, not a recommendation for any variety." data-ar="محصول الشجرة بتحدده انت. الأرقام الافتراضية أمثلة، مش توصية لنوع معين.">Yield per tree is yours to set. The defaults are example figures, not a recommendation for any variety.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
